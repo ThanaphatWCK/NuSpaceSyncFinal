@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NU Space-Sync | แผนที่เช็กที่ว่าง มน.</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="top-nav">
+        <div class="logo"><i class="fa-solid fa-house-circle-check"></i> NU Space-Sync</div>
+        <div class="user-status">Reg: Connected</div>
+    </div>
+
+    <div id="map"></div>
+
+    <div id="infoCard" class="info-card">
+        <div class="drag-handle"></div>
+        <div class="card-body">
+            <h2 id="roomName">เลือกสถานที่</h2>
+            <p id="roomLocation" style="color: #666; font-size: 14px; margin-top: 5px;"></p>
+            <div id="statusBadge" class="status-badge"></div>
+
+            <div class="amenities">
+                <span><i class="fa-solid fa-plug"></i> ปลั๊กไฟ</span>
+                <span><i class="fa-solid fa-snowflake"></i> แอร์</span>
+                <span><i class="fa-solid fa-wifi"></i> Wi-Fi</span>
+            </div>
+
+            <div class="seating-area">
+                <p style="font-weight: 600; margin-bottom: 5px;">เลือกที่นั่งที่ต้องการ</p>
+                <p style="font-size: 12px; color: #666; margin-bottom: 10px;">(X = ไม่ว่าง / เลข = ว่าง)</p>
+                <div id="seatingGrid" class="seating-grid"></div>
+            </div>
+
+            <div id="navActionContainer" style="margin-top: 15px;">
+                <p id="seatSelectionDisplay" style="font-size: 13px; margin-bottom: 8px; color: #ff6b00; font-weight: 600; display: none;">
+                    เป้าหมาย: ที่นั่ง <span id="selectedSeatLabel"></span>
+                </p>
+                <button class="btn-confirm-main" id="startNavBtn" style="background: #3498db; opacity: 1; pointer-events: auto;">
+                    <i class="fa-solid fa-location-arrow"></i> เริ่มนำทางไปยังจุดนี้
+                </button>
+            </div>
+
+            <button class="btn-close" onclick="closeCard()" style="margin-top: 10px;">ปิดหน้าต่าง</button>
+        </div>
+    </div>
+
+    <div id="navPanel" class="minimal-nav">
+        <div class="nav-content">
+            <div id="navDetailsContainer" class="nav-details">
+                </div>
+            <button class="btn-stop-minimal" onclick="stopNavigation()">
+                <i class="fa-solid fa-circle-stop"></i> จบการนำทาง
+            </button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
